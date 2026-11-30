@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Идём в кино — электронный билет</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/client.css">
+  <script src="js/qrcode.js" defer></script>
+  <script type="module" src="js/ticket.js"></script>
+</head>
+<body class="page--client page--ticket">
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html"><img src="img/logo.svg" width="210" height="37" alt="Идём в кино"></a>
+    </div>
+  </header>
+  <main class="ticket-card">
+    <div class="ticket-card__head">
+      <h1 class="ticket-card__title">Электронный билет</h1>
+    </div>
+    <div class="ticket-card__body">
+      <div class="ticket-info">
+        <p>На фильм: <b id="ticket-film"></b></p>
+        <p>Места: <b id="ticket-places"></b></p>
+        <p>В зале: <b id="ticket-hall"></b></p>
+        <p>Начало сеанса: <b id="ticket-time"></b></p>
+      </div>
+      <div class="ticket-card__qr" id="ticket-qr"></div>
+      <div class="ticket-card__note">
+        <p>Покажите QR-код нашему контроллеру для подтверждения бронирования.</p>
+        <p>Приятного просмотра!</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

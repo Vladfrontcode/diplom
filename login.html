@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Идём в кино — авторизация</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body class="page--admin">
+  <div class="login__logo">
+    <img src="img/logo-admin.svg" width="216" height="51" alt="Идём в кино — администраторская">
+  </div>
+  <main class="login">
+    <section class="login__card">
+      <h1 class="login__title">Авторизация</h1>
+      <form class="login__form" id="login-form">
+        <label class="field">
+          <span class="field__label">E-mail</span>
+          <input class="field__input" type="email" name="login" placeholder="example@domain.xyz" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span class="field__label">Пароль</span>
+          <input class="field__input" type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="button login__submit" type="submit">Авторизоваться</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

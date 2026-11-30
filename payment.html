@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Идём в кино — оплата</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/client.css">
+  <script type="module" src="js/payment.js"></script>
+</head>
+<body class="page--client">
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="index.html"><img src="img/logo.svg" width="210" height="37" alt="Идём в кино"></a>
+    </div>
+  </header>
+  <main class="ticket-card">
+    <div class="ticket-card__head">
+      <h1 class="ticket-card__title">Вы выбрали билеты:</h1>
+    </div>
+    <div class="ticket-card__body">
+      <div class="ticket-info">
+        <p>На фильм: <b id="pay-film"></b></p>
+        <p>Места: <b id="pay-places"></b></p>
+        <p>В зале: <b id="pay-hall"></b></p>
+        <p>Начало сеанса: <b id="pay-time"></b></p>
+        <p>Стоимость: <b id="pay-total"></b> рублей</p>
+      </div>
+      <button class="button ticket-card__button" id="pay-submit" type="button">Получить код бронирования</button>
+      <div class="ticket-card__note">
+        <p>После оплаты билет будет доступен в этом окне, а также придёт вам на почту. Покажите QR-код нашему контроллеру у входа в зал.</p>
+        <p>Приятного просмотра!</p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

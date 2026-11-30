@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Идём в кино — администрирование</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body class="page--admin">
+  <header class="admin-header">
+    <img src="img/logo-admin.svg" width="216" height="51" alt="Идём в кино — администраторская">
+    <h1 class="visually-hidden">Панель администратора</h1>
+  </header>
+
+  <main class="admin">
+    <section class="admin-section">
+      <header class="admin-section__head">
+        <span class="admin-section__dot" aria-hidden="true"></span>
+        <h2 class="admin-section__title">Управление залами</h2>
+        <button class="admin-section__toggle" type="button" aria-expanded="true" aria-controls="halls-content" aria-label="Свернуть секцию «Управление залами»">
+          <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <div class="admin-section__content" id="halls-content">
+        <p class="admin-label">Доступные залы:</p>
+        <ul class="hall-list" id="halls-list"></ul>
+        <button class="button admin-button" type="button" id="add-hall">Создать зал</button>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <header class="admin-section__head">
+        <span class="admin-section__dot" aria-hidden="true"></span>
+        <h2 class="admin-section__title">Конфигурация залов</h2>
+        <button class="admin-section__toggle" type="button" aria-expanded="true" aria-controls="config-content" aria-label="Свернуть секцию «Конфигурация залов»">
+          <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <div class="admin-section__content" id="config-content">
+        <p class="admin-label">Выберите зал для конфигурации:</p>
+        <div class="hall-choice" id="config-halls"></div>
+
+        <p class="admin-label admin-label--gap">Укажите количество рядов и максимальное количество кресел в ряду:</p>
+        <div class="join-fields">
+          <label class="field field--compact">
+            <span class="field__label">Рядов, шт.</span>
+            <input class="field__input" type="number" min="1" id="config-rows">
+          </label>
+          <span class="join-fields__sign">×</span>
+          <label class="field field--compact">
+            <span class="field__label">Мест, шт.</span>
+            <input class="field__input" type="number" min="1" id="config-places">
+          </label>
+        </div>
+
+        <p class="admin-label admin-label--gap">Теперь вы можете указать типы кресел на схеме зала:</p>
+        <div class="seat-legend">
+          <span class="seat-legend__item"><span class="seat-legend__swatch"></span>обычные кресла</span>
+          <span class="seat-legend__item"><span class="seat-legend__swatch seat-legend__swatch--vip"></span>VIP кресла</span>
+          <span class="seat-legend__item"><span class="seat-legend__swatch seat-legend__swatch--disabled"></span>заблокированные (нет кресла)</span>
+        </div>
+        <p class="admin-hint">Чтобы изменить вид кресла, нажмите по нему левой кнопкой мыши</p>
+
+        <div class="config-board">
+          <p class="config-board__screen">Э К Р А Н</p>
+          <div class="config-board__grid" id="config-grid"></div>
+        </div>
+
+        <div class="admin-actions">
+          <button class="button button--light admin-button" type="button" id="config-cancel">Отмена</button>
+          <button class="button admin-button" type="button" id="config-save">Сохранить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <header class="admin-section__head">
+        <span class="admin-section__dot" aria-hidden="true"></span>
+        <h2 class="admin-section__title">Конфигурация цен</h2>
+        <button class="admin-section__toggle" type="button" aria-expanded="true" aria-controls="prices-content" aria-label="Свернуть секцию «Конфигурация цен»">
+          <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <div class="admin-section__content" id="prices-content">
+        <p class="admin-label">Выберите зал для конфигурации:</p>
+        <div class="hall-choice" id="price-halls"></div>
+
+        <p class="admin-label admin-label--gap">Установите цены для типов кресел:</p>
+        <div class="price-row">
+          <label class="field field--price">
+            <span class="field__label">Цена, рублей</span>
+            <input class="field__input" type="number" min="0" id="price-standart">
+          </label>
+          <p class="price-note"><span>за</span><span class="seat-legend__swatch"></span><span>обычные кресла</span></p>
+        </div>
+        <div class="price-row">
+          <label class="field field--price">
+            <span class="field__label">Цена, рублей</span>
+            <input class="field__input" type="number" min="0" id="price-vip">
+          </label>
+          <p class="price-note"><span>за</span><span class="seat-legend__swatch seat-legend__swatch--vip"></span><span>VIP кресла</span></p>
+        </div>
+
+        <div class="admin-actions">
+          <button class="button button--light admin-button" type="button" id="price-cancel">Отмена</button>
+          <button class="button admin-button" type="button" id="price-save">Сохранить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <header class="admin-section__head">
+        <span class="admin-section__dot" aria-hidden="true"></span>
+        <h2 class="admin-section__title">Сетка сеансов</h2>
+        <button class="admin-section__toggle" type="button" aria-expanded="true" aria-controls="seances-content" aria-label="Свернуть секцию «Сетка сеансов»">
+          <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <div class="admin-section__content" id="seances-content">
+        <button class="button admin-button admin-button--seances" type="button" id="add-film">Добавить фильм</button>
+        <div class="film-grid" id="films-grid"></div>
+        <div class="timeline-list" id="timelines"></div>
+        <div class="admin-actions">
+          <button class="button button--light admin-button" type="button" id="seances-cancel">Отмена</button>
+          <button class="button admin-button" type="button" id="seances-save">Сохранить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <header class="admin-section__head">
+        <span class="admin-section__dot" aria-hidden="true"></span>
+        <h2 class="admin-section__title">Открыть продажи</h2>
+        <button class="admin-section__toggle" type="button" aria-expanded="true" aria-controls="sales-content" aria-label="Свернуть секцию «Открыть продажи»">
+          <svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </header>
+      <div class="admin-section__content" id="sales-content">
+        <p class="admin-label">Выберите зал для открытия/закрытия продаж:</p>
+        <div class="hall-choice" id="sales-halls"></div>
+        <p class="sales-status" id="sales-status"></p>
+        <button class="button admin-button sales-button" type="button" id="sales-button"></button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="modal-hall" aria-labelledby="modal-hall-title">
+    <form id="form-hall" novalidate>
+      <header class="modal__head">
+        <h2 class="modal__title" id="modal-hall-title">Добавление зала</h2>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <label class="field">
+          <span class="field__label">Название зала</span>
+          <input class="field__input" type="text" name="hallName" placeholder="Например, «Зал 1»" required>
+        </label>
+        <div class="modal__actions">
+          <button class="button" type="submit">Добавить зал</button>
+          <button class="button button--light" type="button" data-close>Отменить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modal-film" aria-labelledby="modal-film-title">
+    <form id="form-film" novalidate>
+      <header class="modal__head">
+        <h2 class="modal__title" id="modal-film-title">Добавление фильма</h2>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <label class="field">
+          <span class="field__label">Название фильма</span>
+          <input class="field__input" type="text" name="filmName" placeholder="Например, «Гражданин Кейн»" required>
+        </label>
+        <label class="field">
+          <span class="field__label">Продолжительность фильма (мин.)</span>
+          <input class="field__input" type="number" name="filmDuration" min="1" required>
+        </label>
+        <label class="field">
+          <span class="field__label">Описание фильма</span>
+          <textarea class="field__input field__textarea" name="filmDescription" required></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Страна</span>
+          <input class="field__input" type="text" name="filmOrigin" required>
+        </label>
+        <input type="file" name="filePoster" accept="image/png" id="film-poster" hidden>
+        <div class="modal__actions">
+          <button class="button" type="submit">Добавить фильм</button>
+          <button class="button" type="button" id="poster-button">Загрузить постер</button>
+          <button class="button button--light" type="button" data-close>Отменить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modal-seance" aria-labelledby="modal-seance-title">
+    <form id="form-seance" novalidate>
+      <header class="modal__head">
+        <h2 class="modal__title" id="modal-seance-title">Добавление сеанса</h2>
+        <button class="modal__close" type="button" data-close aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+        </button>
+      </header>
+      <div class="modal__body">
+        <label class="field">
+          <span class="field__label">Название зала</span>
+          <select class="field__input" name="hall" id="seance-hall" required><option value="">Выберите зал</option></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Название фильма</span>
+          <select class="field__input" name="film" id="seance-film" required><option value="">Выберите фильм</option></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Время начала</span>
+          <input class="field__input" type="time" name="time" id="seance-time" value="00:00" required>
+        </label>
+        <div class="modal__actions">
+          <button class="button" type="submit">Добавить сеанс</button>
+          <button class="button button--light" type="button" data-close>Отменить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
